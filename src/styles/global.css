@@ -1,0 +1,387 @@
+:root {
+  color: #232120;
+  background: #f4efe8;
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  --focus: #1c6e8c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  overflow-x: clip;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+::selection {
+  color: #fff;
+  background: #6b2637;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 10000;
+  top: 8px;
+  left: 8px;
+  padding: 10px 14px;
+  color: #fff;
+  background: #111;
+  transform: translateY(-160%);
+  transition: transform 0.2s ease;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+.back-link {
+  position: fixed;
+  z-index: 800;
+  top: max(16px, env(safe-area-inset-top));
+  left: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+  border-radius: 999px;
+  color: #302b27;
+  background: rgb(248 245 240 / 84%);
+  box-shadow: 0 5px 30px rgb(25 20 15 / 9%);
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  text-transform: uppercase;
+  backdrop-filter: blur(12px);
+}
+
+.back-link--light {
+  color: #fff;
+  background: rgb(20 20 20 / 52%);
+}
+
+.photo-fallback {
+  display: grid;
+  place-content: center;
+  min-height: 260px;
+  color: #f5eee5;
+  background:
+    linear-gradient(135deg, rgb(103 40 58 / 86%), rgb(48 61 52 / 88%)),
+    repeating-linear-gradient(45deg, transparent 0 12px, rgb(255 255 255 / 5%) 12px 13px);
+  text-align: center;
+}
+
+.photo-fallback span {
+  font: 52px/1 Georgia, serif;
+}
+
+.photo-fallback small {
+  max-width: 210px;
+  margin-top: 12px;
+  opacity: 0.7;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(34px);
+  transition:
+    opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.countdown__label {
+  margin: 0 0 18px;
+}
+
+.countdown__units {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(56px, 1fr));
+}
+
+.countdown__unit {
+  display: grid;
+  gap: 4px;
+  text-align: center;
+}
+
+.countdown__unit strong {
+  font-variant-numeric: tabular-nums;
+}
+
+.countdown__unit small {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.venue-map {
+  position: relative;
+  overflow: hidden;
+}
+
+.venue-map svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.venue-map__road {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  opacity: 0.24;
+}
+
+.venue-map__road--minor {
+  stroke-width: 1.2;
+}
+
+.venue-map__water {
+  opacity: 0.12;
+}
+
+.venue-map__route {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-dasharray: 7 8;
+}
+
+.venue-map__start {
+  fill: currentColor;
+}
+
+.venue-map__pin path {
+  fill: currentColor;
+}
+
+.venue-map__pin circle {
+  fill: #fff;
+}
+
+.venue-map text {
+  fill: currentColor;
+  font: 13px/1 "Segoe UI", sans-serif;
+  letter-spacing: 0.04em;
+}
+
+.venue-map__legend {
+  display: block;
+  padding: 10px 14px;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  opacity: 0.6;
+}
+
+.rsvp-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.rsvp-form__field {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.rsvp-form__field--wide,
+.rsvp-form__errors {
+  grid-column: 1 / -1;
+}
+
+.rsvp-form label,
+.rsvp-form legend {
+  display: block;
+  margin: 0 0 9px;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.rsvp-form input:not([type="radio"], [type="checkbox"]),
+.rsvp-form select,
+.rsvp-form textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 0;
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  border-radius: 0;
+  color: inherit;
+  background: transparent;
+}
+
+.rsvp-form textarea {
+  resize: vertical;
+}
+
+.rsvp-form__choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.rsvp-form__choices label,
+.rsvp-form__checks label {
+  position: relative;
+  margin: 0;
+  cursor: pointer;
+}
+
+.rsvp-form__choices input,
+.rsvp-form__checks input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.rsvp-form__choices span,
+.rsvp-form__checks span {
+  display: block;
+  padding: 10px 14px;
+  border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+  transition: 0.2s ease;
+}
+
+.rsvp-form__choices input:checked + span,
+.rsvp-form__checks input:checked + span {
+  color: var(--form-selected-color, #fff);
+  background: var(--form-accent, #67283a);
+  border-color: var(--form-accent, #67283a);
+}
+
+.rsvp-form__choices input:focus-visible + span,
+.rsvp-form__checks input:focus-visible + span {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.rsvp-form__checks {
+  display: grid;
+  gap: 7px;
+}
+
+.rsvp-form__errors {
+  padding: 18px 20px;
+  border-left: 4px solid #a52838;
+  color: #641523;
+  background: #fff0f2;
+}
+
+.rsvp-form__errors ul {
+  margin: 8px 0 0;
+  padding-left: 19px;
+}
+
+.rsvp-form__submit button {
+  min-height: 52px;
+  padding: 13px 28px;
+  border: 0;
+  color: var(--form-selected-color, #fff);
+  background: var(--form-accent, #67283a);
+  font-weight: 700;
+}
+
+.rsvp-form__submit button:disabled {
+  cursor: wait;
+  opacity: 0.72;
+}
+
+.rsvp-form__status {
+  margin: 11px 0 0;
+  font-size: 12px;
+}
+
+.rsvp-form__status--success {
+  color: #2f6e45;
+  font-weight: 700;
+}
+
+@media (max-width: 680px) {
+  .back-link span:last-child {
+    display: none;
+  }
+
+  .back-link {
+    width: 42px;
+    height: 42px;
+    justify-content: center;
+    padding: 0;
+  }
+
+  .rsvp-form {
+    grid-template-columns: 1fr;
+  }
+
+  .rsvp-form__field--wide,
+  .rsvp-form__errors {
+    grid-column: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
