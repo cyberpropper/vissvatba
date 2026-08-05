@@ -9,8 +9,8 @@ type TimeLeft = {
   isPast: boolean;
 };
 
-function getTimeLeft(): TimeLeft {
-  const difference = new Date(wedding.date.iso).getTime() - Date.now();
+function getTimeLeft(targetDate: string): TimeLeft {
+  const difference = new Date(targetDate).getTime() - Date.now();
   const safe = Math.max(0, difference);
   return {
     days: Math.floor(safe / 86_400_000),
@@ -21,8 +21,8 @@ function getTimeLeft(): TimeLeft {
   };
 }
 
-export function Countdown({ label = "До нашей встречи" }: { label?: string }) {
-  const [left, setLeft] = useState(getTimeLeft);
+export function Countdown({ label = "До нашей встречи", targetDate = wedding.date.iso }: { label?: string; targetDate?: string }) {
+  const [left, setLeft] = useState(() => getTimeLeft(targetDate));
   const units = useMemo(
     () => [
       ["дней", left.days],
@@ -34,9 +34,10 @@ export function Countdown({ label = "До нашей встречи" }: { label?
   );
 
   useEffect(() => {
-    const timer = window.setInterval(() => setLeft(getTimeLeft()), 1_000);
+    setLeft(getTimeLeft(targetDate));
+    const timer = window.setInterval(() => setLeft(getTimeLeft(targetDate)), 1_000);
     return () => window.clearInterval(timer);
-  }, []);
+  }, [targetDate]);
 
   return (
     <div className="countdown" aria-live="polite">
