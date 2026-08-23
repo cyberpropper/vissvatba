@@ -77,9 +77,17 @@ export function ProjectBriefForm() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...brief, website })
       });
-      const result = await response.json() as { ok?: boolean; error?: string };
+      const responseBody = await response.text();
+      let result: { ok?: boolean; error?: string } = {};
+      if (responseBody) {
+        try {
+          result = JSON.parse(responseBody) as { ok?: boolean; error?: string };
+        } catch {
+          throw new Error("Сервер отправки настроен неправильно. Проверьте тип сервиса и команду запуска на Render.");
+        }
+      }
       if (!response.ok || !result.ok) {
-        throw new Error(result.error || "Не удалось отправить заявку.");
+        throw new Error(result.error || "Сервер отправки не отвечает. Попробуйте ещё раз позже.");
       }
 
       const storageKey = "wedding-website-briefs";

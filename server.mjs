@@ -48,6 +48,17 @@ async function serveFile(request, response) {
 
 const server = createServer(async (request, response) => {
   try {
+    if (request.url?.startsWith("/api/health")) {
+      response.statusCode = 200;
+      response.setHeader("Content-Type", "application/json; charset=utf-8");
+      response.setHeader("Cache-Control", "no-store");
+      response.end(JSON.stringify({
+        ok: true,
+        service: "wedding-brief-api",
+        telegramConfigured: Boolean(process.env.TELEGRAM_BOT_TOKEN && process.env.TELEGRAM_CHAT_ID)
+      }));
+      return;
+    }
     if (request.url?.startsWith("/api/brief")) {
       await handleBriefRequest(request, response);
       return;

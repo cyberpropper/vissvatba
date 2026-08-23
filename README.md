@@ -66,6 +66,14 @@ Build Command: npm ci && npm run build
 Start Command: npm start
 ```
 
+Для проверки после публикации откройте `/api/health`. Исправный сервер отвечает JSON:
+
+```json
+{"ok":true,"service":"wedding-brief-api","telegramConfigured":true}
+```
+
+Если вместо JSON открывается сайт или возвращается пустой ответ, проект опубликован как Static Site. Создайте на Render новый `Web Service` из того же репозитория либо используйте лежащий в корне `render.yaml`.
+
 Ответы дополнительно сохраняются в `localStorage` браузера только после успешной отправки.
 
 ## Маршруты на статическом хостинге
