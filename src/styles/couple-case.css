@@ -531,7 +531,14 @@
   .case-hero h1 i { margin-left: 0.7em; }
   .case-hero__content > a { margin-top: 40px; }
   .case-invitation { display: block; min-height: 0; padding: 100px 18px; }
-  .case-invitation__copy h2 { font-size: clamp(55px, 17vw, 76px); }
+  .case-invitation__copy h2 {
+    max-width: 100%;
+    font-size: clamp(42px, 12vw, 58px);
+    line-height: 0.92;
+    letter-spacing: -0.055em;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
   .case-invitation__lead { font-size: 18px; }
   .case-invitation__portrait { width: 82%; margin: 85px 0 0 auto !important; }
   .case-date { padding: 75px 18px; }

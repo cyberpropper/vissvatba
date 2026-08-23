@@ -42,8 +42,10 @@ const featureOptions = [
 
 export function ProjectBriefForm() {
   const [brief, setBrief] = useState(initialBrief);
+  const [website, setWebsite] = useState("");
   const [errors, setErrors] = useState<string[]>([]);
   const [saved, setSaved] = useState(false);
+  const [sending, setSending] = useState(false);
 
   function toggleFeature(feature: string) {
     setBrief((current) => ({
@@ -54,7 +56,7 @@ export function ProjectBriefForm() {
     }));
   }
 
-  function submit(event: FormEvent<HTMLFormElement>) {
+  async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const nextErrors: string[] = [];
     if (!brief.name.trim()) nextErrors.push("Укажите, как к вам обращаться.");
@@ -68,26 +70,48 @@ export function ProjectBriefForm() {
       return;
     }
 
-    const storageKey = "wedding-website-briefs";
-    const current = JSON.parse(localStorage.getItem(storageKey) ?? "[]") as unknown[];
-    localStorage.setItem(storageKey, JSON.stringify([...current, { ...brief, createdAt: new Date().toISOString() }]));
-    setSaved(true);
-    setErrors([]);
+    setSending(true);
+    try {
+      const response = await fetch("/api/brief", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...brief, website })
+      });
+      const result = await response.json() as { ok?: boolean; error?: string };
+      if (!response.ok || !result.ok) {
+        throw new Error(result.error || "Не удалось отправить заявку.");
+      }
+
+      const storageKey = "wedding-website-briefs";
+      const current = JSON.parse(localStorage.getItem(storageKey) ?? "[]") as unknown[];
+      localStorage.setItem(storageKey, JSON.stringify([...current, { ...brief, createdAt: new Date().toISOString() }]));
+      setSaved(true);
+      setErrors([]);
+    } catch (error) {
+      setErrors([error instanceof Error ? error.message : "Не удалось отправить заявку. Попробуйте ещё раз."]);
+      requestAnimationFrame(() => document.getElementById("brief-errors")?.focus());
+    } finally {
+      setSending(false);
+    }
   }
 
   if (saved) {
     return (
       <div className="brief-success" role="status">
         <span>✓</span>
-        <h3>Бриф сохранён</h3>
-        <p>В рабочей версии здесь будет отправка заявки менеджеру или организатору.</p>
-        <button type="button" onClick={() => { setBrief(initialBrief); setSaved(false); }}>Заполнить ещё один</button>
+        <h3>Заявка отправлена</h3>
+        <p>Спасибо! Данные уже переданы менеджеру в Telegram. Мы свяжемся с вами по указанному контакту.</p>
+        <button type="button" onClick={() => { setBrief(initialBrief); setWebsite(""); setSaved(false); }}>Заполнить ещё одну</button>
       </div>
     );
   }
 
   return (
     <form className="brief-form" onSubmit={submit} noValidate>
+      <label className="brief-honeypot" aria-hidden="true">
+        <span>Ваш сайт</span>
+        <input value={website} onChange={(event) => setWebsite(event.target.value)} tabIndex={-1} autoComplete="off" />
+      </label>
       {errors.length > 0 && (
         <div className="brief-form__errors" id="brief-errors" role="alert" tabIndex={-1}>
           <strong>Проверьте форму:</strong>
@@ -130,8 +154,8 @@ export function ProjectBriefForm() {
         <select value={brief.budget} onChange={(event) => setBrief({ ...brief, budget: event.target.value })}>
           <option value="">Не определились</option>
           <option value="3000">3 000 ₽</option>
-          <option value="9000-15000">9 000–15 000 ₽</option>
-          <option value="15000+">Более 15 000 ₽</option>
+          <option value="15000-30000">15 000–30 000 ₽</option>
+          <option value="30000+">Более 30 000 ₽</option>
         </select>
       </label>
 
@@ -163,8 +187,8 @@ export function ProjectBriefForm() {
       </label>
 
       <div className="brief-submit brief-field--wide">
-        <button type="submit">Сохранить заявку <span>↗</span></button>
-        <p>Демо-режим: данные никуда не отправляются.</p>
+        <button type="submit" disabled={sending}>{sending ? "Отправляем…" : "Отправить заявку"} <span>↗</span></button>
+        <p>Ответ придёт менеджеру в Telegram.</p>
       </div>
     </form>
   );

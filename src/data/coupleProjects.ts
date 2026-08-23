@@ -19,6 +19,7 @@ export type CoupleProject = {
   dressCode: string;
   palette: string[];
   images: string[];
+  coverImage?: string;
   coverPosition?: string;
 };
 
@@ -66,6 +67,7 @@ export const coupleProjects: CoupleProject[] = [
     detail: "Церемония в соснах, ужин на воздухе и танцы до последних огней.",
     dressCode: "Garden chic · небесный, шалфей и тёплый персиковый",
     palette: ["#d9edf0", "#83b7c8", "#f0a278", "#f5eee2"],
+    coverImage: "/couples/vova-polina/cover.jpg",
     images: images("vova-polina")
   },
   {

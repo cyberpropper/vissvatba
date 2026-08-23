@@ -37,7 +37,7 @@ export function CoupleShowcase({ project }: { project: CoupleProject }) {
         <header className="case-hero">
           <img
             className="case-hero__image"
-            src={project.images[0]}
+            src={project.coverImage ?? project.images[0]}
             alt={`${project.names} — обложка свадебного сайта`}
             fetchPriority="high"
           />

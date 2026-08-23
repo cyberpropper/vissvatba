@@ -10,6 +10,27 @@ const process = [
   ["04", "Отдаём готовую ссылку", "Сайт можно отправлять гостям, а ответы из анкеты собирать в одном месте."]
 ];
 
+const conceptPreviews = [
+  {
+    code: "01 / chrome",
+    title: "Chrome & Silk",
+    description: "Серебро, крупная типографика и мягкие переливы шёлка.",
+    theme: "chrome"
+  },
+  {
+    code: "02 / film",
+    title: "Film Diary",
+    description: "Плёночные кадры, вспышка и композиция личного дневника.",
+    theme: "film"
+  },
+  {
+    code: "03 / paper",
+    title: "Botanical Paper",
+    description: "Бумажная фактура, ботаника и спокойная журнальная сетка.",
+    theme: "paper"
+  }
+] as const;
+
 export function Home() {
   useReveal(".portfolio .reveal");
 
@@ -49,7 +70,7 @@ export function Home() {
               <Photo src="/portfolio/cinematic.jpg" alt="Молодожёны на церемонии в саду" />
             </figure>
             <figure className="portfolio-hero__photo portfolio-hero__photo--detail">
-              <Photo src="/portfolio/detail.jpg" alt="Сервировка свадебного стола в голубых оттенках" />
+                <Photo src="/portfolio/detail.jpg" alt="Сервировка свадебного стола в молочно-зелёных оттенках" />
             </figure>
             <span className="portfolio-hero__note">Сделано под ваш<br />сценарий и стиль</span>
             <span className="portfolio-hero__index">web invitation / 2026</span>
@@ -104,7 +125,11 @@ export function Home() {
             {coupleProjects.map((project, index) => (
               <article className={`portfolio-project portfolio-project--${project.theme} reveal`} key={project.slug}>
                 <a className="portfolio-project__image" href={`/portfolio/${project.slug}`} aria-label={`Открыть проект ${project.names}`}>
-                  <Photo src={project.images[0]} alt={`${project.names} — ${project.mood}`} />
+                  <Photo
+                    src={project.coverImage ?? project.images[0]}
+                    alt={`${project.names} — ${project.mood}`}
+                    priority={index < 6}
+                  />
                   <span>{String(index + 1).padStart(2, "0")}</span>
                   <small>{project.category}</small>
                 </a>
@@ -116,6 +141,25 @@ export function Home() {
                 </div>
               </article>
             ))}
+          </div>
+
+          <div className="portfolio-concepts reveal" aria-labelledby="concepts-title">
+            <header>
+              <p className="portfolio-section-label">Следующие направления</p>
+              <h3 id="concepts-title">Концепты<br />в разработке</h3>
+              <p>Трендовые визуальные направления, которые можно адаптировать под историю, площадку и фотографии пары.</p>
+            </header>
+            <div className="portfolio-concepts__grid">
+              {conceptPreviews.map((concept) => (
+                <article className={`portfolio-concept portfolio-concept--${concept.theme}`} key={concept.title}>
+                  <span>{concept.code}</span>
+                  <div aria-hidden="true"><i /><i /><i /></div>
+                  <h4>{concept.title}</h4>
+                  <p>{concept.description}</p>
+                  <small>concept preview</small>
+                </article>
+              ))}
+            </div>
           </div>
         </section>
 
@@ -150,13 +194,13 @@ export function Home() {
             </article>
             <article className="is-featured">
               <span>Индивидуальный</span>
-              <strong>по расчёту</strong>
+              <strong>от 15 000 ₽</strong>
               <p>Новая композиция под концепцию и расширенный сценарий.</p>
               <a href="#brief">Обсудить идею</a>
             </article>
             <article>
               <span>Special project</span>
-              <strong>по смете</strong>
+              <strong>от 30 000 ₽</strong>
               <p>Сложная анимация, интерактив, нестандартные разделы и интеграции.</p>
               <a href="#brief">Заполнить бриф</a>
             </article>
@@ -167,7 +211,7 @@ export function Home() {
           <div className="portfolio-brief__heading reveal">
             <p className="portfolio-section-label">Начнём с короткого брифа · 04</p>
             <h2>Расскажите<br />о вашей свадьбе</h2>
-            <p>Форма поможет понять формат и подготовиться к первому разговору. Сейчас это локальный прототип: заявка сохраняется только на этом устройстве.</p>
+            <p>Форма поможет понять формат и подготовиться к первому разговору. После отправки заявка сразу придёт менеджеру в Telegram.</p>
             <div className="portfolio-brief__aside">
               <span>Обычно отвечаем</span>
               <strong>в течение рабочего дня</strong>

@@ -4,9 +4,10 @@ type PhotoProps = {
   src: string;
   alt: string;
   className?: string;
+  priority?: boolean;
 };
 
-export function Photo({ src, alt, className = "" }: PhotoProps) {
+export function Photo({ src, alt, className = "", priority = false }: PhotoProps) {
   const [failed, setFailed] = useState(false);
 
   if (failed) {
@@ -23,7 +24,8 @@ export function Photo({ src, alt, className = "" }: PhotoProps) {
       className={className}
       src={src}
       alt={alt}
-      loading="lazy"
+      loading={priority ? "eager" : "lazy"}
+      fetchPriority={priority ? "high" : "auto"}
       decoding="async"
       onError={() => setFailed(true)}
     />
